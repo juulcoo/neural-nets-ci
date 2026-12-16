@@ -1,0 +1,159 @@
+\section{Method}
+
+\subsection{Theory}
+
+\paragraph{Storage as a set of linear inequalities.}
+TODO
+
+\begin{itemize}
+  \item $E^\mu=\w\cdot\x^\mu S^\mu$: local potentials
+  \item $E^\mu>0$ for all $\mu$: condition for a solution
+  \item $E^\mu\ge c$ for all $\mu$, $c>0$: equivalent condition
+  \item $\w\to\lambda\w$, $E^\mu\to\lambda E^\mu$, $\lambda>0$: rescaling of the weight vector
+\end{itemize}
+
+\paragraph{Capacity of a hyperplane.}
+TODO
+
+\begin{itemize}
+  \item dichotomy: assignment of labels $S^\mu=\pm1$ to $P$ given inputs
+  \item $2^P$: number of possible dichotomies
+  \item $C(P,N)$: number of l.s.\ dichotomies
+  \item general position: all subsets of at most $N$ inputs linearly independent
+  \item $C(P+1,N)=C(P,N)+C(P,N-1)$, $C(1,N)=C(P,1)=2$: recursion \cite{cover,biehl}
+  \item $\Pls(P,N)$: probability that a data set with random labels is l.s.
+\end{itemize}
+\begin{equation}
+  \Pls(P,N)=\frac{C(P,N)}{2^P}=
+  \begin{cases}
+    1 & \text{for } P\le N,\\[2pt]
+    \displaystyle 2^{1-P}\sum_{i=0}^{N-1}\binom{P-1}{i} & \text{for } P>N.
+  \end{cases}
+  \label{eq:pls}
+\end{equation}
+\begin{itemize}
+  \item $\Pls(2N,N)=1/2$: value at $\alpha=\alpha_c$
+  \item $\Phi$: standard normal distribution function
+  \item $1/\sqrt{N}$: scaling of the width of the transition
+\end{itemize}
+\begin{equation}
+  \Pls\approx\Phi\!\left(\sqrt{N}\,\frac{2-\alpha}{\sqrt{\alpha}}\right),
+  \label{eq:normal}
+\end{equation}
+
+\paragraph{Rosenblatt algorithm.}
+TODO
+
+\begin{itemize}
+  \item $t$: time (learning step)
+  \item $\w(0)=0$: initial weight vector
+  \item $\mu(t)=1,2,\dots,P,1,2,\dots$: cyclic order of presentation
+\end{itemize}
+\begin{equation}
+  \w(t+1)=
+  \begin{cases}
+    \w(t)+\frac1N\,\x^{\mu(t)}S^{\mu(t)} & \text{if } E^{\mu(t)}=\w(t)\cdot\x^{\mu(t)}S^{\mu(t)}\le c,\\
+    \w(t) & \text{else.}
+  \end{cases}
+  \label{eq:rosenblatt}
+\end{equation}
+\begin{itemize}
+  \item $E^{\mu(t)}\le c$: non-zero learning step
+  \item $c=0$: standard algorithm
+  \item epoch: $P$ learning steps, one for each example
+  \item $x^\mu\in\{0,1,2,\dots\}$: embedding strength, number of non-zero learning steps for example~$\mu$
+  \item $\w(t)=\frac1N\sum_\mu x^\mu(t)\,\x^\mu S^\mu$: weight vector in terms of the embedding strengths
+\end{itemize}
+
+\paragraph{Number of non-zero learning steps.}
+TODO
+
+\begin{itemize}
+  \item $\kappa^\mu=E^\mu/|\w|$: stability of example $\mu$
+  \item $\kappa(\w)=\min_\mu\kappa^\mu$: stability of the perceptron
+  \item $\wmax$: perceptron of maximal stability
+  \item $\kmax$: maximal stability
+\end{itemize}
+\begin{equation}
+  \kmax=\kappa(\wmax)=\max_{\w}\,\min_\mu\,\frac{\w\cdot\x^\mu S^\mu}{|\w|},
+\end{equation}
+\begin{itemize}
+  \item $\kmax>0$: condition for $\mathbb{D}$ to be l.s.\ (if and only if)
+  \item $\w^*=\wmax/|\wmax|$: normalised weight vector of maximal stability
+  \item $\w^*\cdot\x^\mu S^\mu\ge\kmax$ for all $\mu$: local potentials of $\w^*$
+  \item $M=\sum_\mu x^\mu$: total number of non-zero learning steps
+  \item $\Gamma N=\max_\mu|\x^\mu|^2$: largest squared norm of the inputs
+  \item $\kmax/N$: minimum increase of $\w^*\cdot\w$ per non-zero learning step
+  \item $\w^*\cdot\w\ge\kmax M/N$: lower bound on the overlap
+  \item $2E^\mu/N+|\x^\mu|^2/N^2\le(2c+\Gamma)/N$: increase of $|\w|^2$ per non-zero learning step
+  \item $|\w|^2\le(2c+\Gamma)M/N$: upper bound on the squared norm
+  \item $(\w^*\cdot\w)^2\le|\w|^2$: Cauchy--Schwarz inequality
+\end{itemize}
+\begin{equation}
+  M\le\frac{(2c+\Gamma)\,N}{\kmax^2}.
+  \label{eq:bound}
+\end{equation}
+\begin{itemize}
+  \item $|\x^\mu|^2\approx N$: squared norm of a typical input
+  \item $1+2c$: factor in the number of epochs for $c>0$
+\end{itemize}
+
+\paragraph{Effect of a finite $\nmax$.}
+TODO
+
+\begin{itemize}
+  \item $n\approx A/\kmax^2$: number of epochs up to convergence
+  \item $A$: constant
+  \item $\kmax<\sqrt{A/\nmax}$: condition for an unsuccessful run on an l.s.\ data set
+  \item $p_0>0$: probability density of $\kmax$ for $\kmax\to0$
+  \item $\Pls-\Q$: fraction of data sets that are l.s.\ but unsuccessful
+\end{itemize}
+\begin{equation}
+  \Pls-\Q\;\approx\;p_0\sqrt{A/\nmax}\;\propto\;\nmax^{-1/2}.
+  \label{eq:deficit}
+\end{equation}
+
+\subsection{Implementation}
+TODO: link to GitHub
+
+\paragraph{Training.}
+TODO
+
+\begin{itemize}
+  \item $n_D$: number of independent data sets for each pair $(N,P)$
+  \item $\xi^\mu_j\sim\mathcal{N}(0,1)$: input components
+  \item $S^\mu=\pm1$ with probability $1/2$ each: random labels
+  \item $E^\nu>c$ for all $\nu$: convergence criterion
+\end{itemize}
+
+\paragraph{Exact test of linear separability.}
+TODO
+
+\begin{itemize}
+  \item $\min_{\w}|\w|^2$ subject to $\w\cdot\x^\mu S^\mu\ge1$ for all $\mu$: optimisation problem for $\wmax$
+  \item $\kmax=1/|\wmax|$: maximal stability from its solution
+  \item $\sum_\mu u_\mu\x^\mu S^\mu=0$, $u_\mu\ge0$, not all zero: proof that no solution exists
+  \item $u_\mu$: coefficients
+\end{itemize}
+
+\paragraph{Inhomogeneous solutions.}
+TODO
+
+\begin{itemize}
+  \item $\theta$: threshold
+  \item $\mathrm{sign}(\w\cdot\x^\mu-\theta)=S^\mu$ for all $\mu$: inhomogeneous solution
+  \item $\w\cdot\x-\theta=\widetilde{\w}\cdot\widetilde{\x}$: homogeneous form in $N+1$ dimensions
+  \item $\widetilde{\x}=(\xi_1,\dots,\xi_N,-1)$: extended input
+  \item $\widetilde{\w}=(w_1,\dots,w_N,\theta)$: extended weight vector
+  \item $\xi_{N+1}=-1$: clamped input
+  \item $\Pls(P,N+1)$: probability that an inhomogeneous solution exists
+\end{itemize}
+
+\subsection{Experimental setup}
+
+TODO
+
+\begin{itemize}
+  \item $\Q$: number of successful runs divided by $n_D$
+  \item $\pm\sqrt{\Q(1-\Q)/n_D}$: standard error of a binomial proportion
+\end{itemize}

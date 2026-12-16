@@ -37,16 +37,11 @@ def parse_args(argv=None):
 
 
 def point_rng(seed, N, P):
-    """Independent stream for one (N, P), keyed by value rather than by position in the grid.
-
-    This is what SeedSequence(seed).spawn does, with the child keyed by (N, P) instead of by
-    a counter, so a point's data sets do not depend on which other points are run.
-    """
     return np.random.default_rng(np.random.SeedSequence(seed, spawn_key=(N, P)))
 
 
 def run_point(N, P, args):
-    """Train on the n_D data sets of one (N, P) point; returns (Result, seconds)."""
+    """Train on the n_D data sets of one (N, P) point. Returns (Result, seconds)."""
     t = time.perf_counter()
     rng = point_rng(args.seed, N, P)
     xi = INPUTS[args.data](rng, args.n_d, P, N)

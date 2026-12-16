@@ -1,0 +1,21 @@
+\section{Introduction}
+
+TODO
+
+\begin{itemize}
+  \item $N$: input dimension (system size)
+  \item $\x\in\mathbb{R}^N$: input
+  \item $\w\in\mathbb{R}^N$: weight vector
+  \item $S=\mathrm{sign}(\w\cdot\x)$: perceptron output
+  \item $P$: number of examples
+  \item $\mathbb{D}=\{\x^\mu,S^\mu\}_{\mu=1}^P$: data set
+  \item $S^\mu=\pm1$: labels
+  \item $\mathrm{sign}(\w\cdot\x^\mu)=S^\mu$ for all $\mu$: perceptron storage problem
+  \item l.s.: (homogeneously) linearly separable
+  \item $\Pls$: probability that a data set with random labels is l.s.
+  \item $\alpha=P/N$: number of examples per input dimension
+  \item $\alpha_c=2$: storage capacity for $N\to\infty$
+  \item $\nmax$: maximum number of epochs
+  \item $\Q(\alpha)$: fraction of successful runs
+  \item $c$: parameter of the Rosenblatt algorithm
+\end{itemize}

@@ -1,0 +1,47 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[british]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx,booktabs,caption,placeins}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+
+\newcommand{\w}{\mathbf{w}}
+\newcommand{\x}{\bm{\xi}}
+\newcommand{\Q}{Q_{l.s.}}
+\newcommand{\Pls}{P_{l.s.}}
+\newcommand{\nmax}{n_{max}}
+\newcommand{\kmax}{\kappa_{max}}
+\newcommand{\wmax}{\w_{max}}
+\makeatletter\newcommand{\tabrows}[1]{\@@input tables/#1.tex }\makeatother
+
+\begin{document}
+
+\noindent{\Large\bfseries Neural Networks and Computational Intelligence\\[2pt]
+Practical Assignment I: Perceptron training\par}
+\medskip
+\noindent Manuel Helmerichs, Julian Wierenga \hfill \today
+\bigskip
+
+\input{sections/introduction}
+\input{sections/method}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\section*{Individual workload}
+
+TODO
+
+{\small\urlstyle{same}
+\bibliographystyle{plainurl}
+\bibliography{references}}
+
+\end{document}

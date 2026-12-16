@@ -224,3 +224,13 @@ __marimo__/
 
 # Experiment outputs (raw .npz/.json per run)
 results/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
