@@ -2,60 +2,107 @@
 
 \subsection{Required parameters (experiment A)}
 
-TODO
+Figure~\ref{fig:required} and Table~\ref{tab:required} show $\Q$ for the required parameters. For $\alpha\le1.25$ almost all runs succeed, and for $\alpha\ge2.5$ almost none do. At $\alpha=2$, $\Q=0.28$ for $N=20$ and $0.16$ for $N=40$, while the exact test finds $0.50$ and $0.48$ of the data sets linearly separable.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{required}
+  \caption{Experiment A: fraction $\Q$ of successful runs (symbols) and theoretical probability $\Pls$ (lines) against $\alpha=P/N$, for $N=20$ and $40$, with $n_D=50$ and $\nmax=100$. Error bars are 95\% Wilson intervals; symbols are shifted slightly horizontally for readability.}
+  \label{fig:required}
+\end{figure}
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Experiment A: $\Q$, fraction of linearly separable data sets from the exact test, and $\Pls$.}
+  \label{tab:required}
+  \begin{tabular}{@{}c cccc cccc@{}}
+    \toprule
+    & \multicolumn{4}{c}{$N=20$} & \multicolumn{4}{c}{$N=40$} \\
+    \cmidrule(lr){2-5}\cmidrule(l){6-9}
+    $\alpha$ & $P$ & $\Q$ & separable & $\Pls$ & $P$ & $\Q$ & separable & $\Pls$ \\
+    \midrule
+    \tabrows{required}
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \subsection{More data sets and epochs (experiment B)}
 
-TODO
+Figure~\ref{fig:cutoffs} shows $\Q$ for $\nmax=10^2$, $10^3$ and $10^4$ with $n_D=2000$. $\Q$ increases with $\nmax$ at every $\alpha$ between 1.5 and 2.5. The fraction of linearly separable data sets from the exact test agrees with $\Pls$ within the error bars.
 
-\begin{itemize}
-  \item $\chi^2$: test statistic for the agreement between the exact test and $\Pls$
-\end{itemize}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{cutoffs}
+  \caption{Experiment B: $\Q$ for three values of $\nmax$ (symbols), the fraction of linearly separable data sets from the exact test (orange bars), and $\Pls$ (line), for $N=20$ and $40$ with $n_D=2000$.}
+  \label{fig:cutoffs}
+\end{figure}
 
-\subsection{Number of epochs for l.s.\ data sets (experiment C)}
-\label{sec:deficit}
+\subsection{Number of epochs for linearly separable data sets (experiment C)}
 
-TODO
+Figure~\ref{fig:tail}(a) compares the number of updates $M$ with the bound~\eqref{eq:bound}; all data sets lie below it. Figure~\ref{fig:tail}(b) shows the fraction of linearly separable data sets not yet converged after $n$ epochs. At $\alpha=2$ the median number of epochs is 106, 305, 871 and 2376 for $N=20$, 40, 80 and 160, and the median $\kmax$ is 0.069, 0.051, 0.036 and 0.025. At $\alpha=1.5$ the median number of epochs grows from 22 to 59 over the same range of $N$, with median $\kmax\approx0.19$.
 
-\begin{itemize}
-  \item $\Gamma N/\kmax^2$: bound of Eq.~\eqref{eq:bound} with $c=0$
-  \item $n$: number of epochs
-  \item $n^{-1/2}$: decay of the fraction of l.s.\ data sets not converged after $n$ epochs
-\end{itemize}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{tail}
+  \caption{Experiment C, linearly separable data sets only. (a) Number of updates $M$ against the bound $\Gamma N/\kmax^2$ at $\alpha=2$, for $N=20$ and $160$; the line is $M=\Gamma N/\kmax^2$. (b) Fraction of data sets not converged after $n$ epochs at $\alpha=2$; the dashed line has slope $-1/2$.}
+  \label{fig:tail}
+\end{figure}
 
 \subsection{System size (experiment D)}
 
-TODO
+Figure~\ref{fig:size} and Table~\ref{tab:size} show $\Q$ for $N$ up to 160. With $\nmax=100$, the point $\alpha_{1/2}$ where $\Q=1/2$ moves from 1.78 to 1.62 as $N$ grows; with $\nmax=10^4$ it stays between 1.96 and 1.98. With $\nmax=10^4$, the width of the transition decreases from 0.41 to 0.16, close to the width of $\Pls$.
 
-\begin{itemize}
-  \item $\alpha_{1/2}$: position of the transition, $\Q=1/2$
-  \item width: distance in $\alpha$ between $\Q=3/4$ and $\Q=1/4$
-\end{itemize}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{size}
+  \caption{Experiment D: $\Q$ (symbols) and $\Pls$ (lines) for $N=20$, 40, 80 and 160 with $n_D=1000$, for $\nmax=100$ (left) and $\nmax=10^4$ (right).}
+  \label{fig:size}
+\end{figure}
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Experiment D: position $\alpha_{1/2}$ where $\Q=1/2$ and width of the transition (distance in $\alpha$ between $\Q=3/4$ and $1/4$), with bootstrap standard errors. ``separable'' uses the fraction of linearly separable data sets from the exact test instead of $\Q$.}
+  \label{tab:size}
+  \begin{tabular}{@{}c cccc ccc@{}}
+    \toprule
+    & \multicolumn{4}{c}{$\alpha_{1/2}$} & \multicolumn{3}{c}{width} \\
+    \cmidrule(lr){2-5}\cmidrule(l){6-8}
+    $N$ & $\nmax=10^2$ & $10^3$ & $10^4$ & separable & $\nmax=10^2$ & $10^4$ & $\Pls$ \\
+    \midrule
+    \tabrows{size}
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \subsection{Embedding strengths}
 
-TODO
+Figure~\ref{fig:embedding} shows the distribution of $x^\mu$ after convergence. About a fifth of the examples are never used for an update ($x^\mu=0$). For larger $\alpha$ the distribution has a much longer tail, reaching $x^\mu\approx10^4$ at $\alpha=2$.
 
-\begin{itemize}
-  \item $x^\mu=0$: no non-zero learning step for example $\mu$
-  \item $x^\mu\ge x$: embedding strength of at least $x$
-\end{itemize}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{embedding}
+  \caption{Embedding strengths $x^\mu$ of converged runs in experiment B, $N=40$, for $\alpha=1$, 1.5 and 2. (a) Relative frequency of $x^\mu=0,\dots,12$. (b) Fraction of examples with $x^\mu\ge x$; colours as in (a).}
+  \label{fig:embedding}
+\end{figure}
 
 \subsection{Non-zero \texorpdfstring{$c$}{c} (experiment E)}
 
-TODO
+Figure~\ref{fig:margin_c}(a) shows that $\Q$ at $\nmax=100$ decreases with $c$. At $\alpha=1.5$ and $N=40$, $\Q=0.857$ for $c=0$, $0.494$ for $c=1$ and $0.003$ for $c=10$. Plotted against $n/(1+2c)$, the fraction of unconverged runs is almost the same for all $c$ (Figure~\ref{fig:margin_c}(b)).
 
-\begin{itemize}
-  \item $E^\mu>c$ for all $\mu$: condition for a successful run
-  \item $E^\mu>0$ for all $\mu$: condition for a solution
-  \item $n/(1+2c)$: rescaled number of epochs
-  \item $\kappa(\w)/\kmax$: stability of the solution relative to the maximal stability
-\end{itemize}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{margin_c}
+  \caption{Experiment E, $N=40$. (a) $\Q$ at $\nmax=100$ for $c=0$, 0.1, 1 and 10 (symbols) and $\Pls$ (line). (b) Fraction of runs not converged against the rescaled number of epochs $n/(1+2c)$ at $\alpha=1.5$; colours as in (a).}
+  \label{fig:margin_c}
+\end{figure}
 
 \subsection{Clamped input (experiment F)}
 
-TODO
+Figure~\ref{fig:clamp} compares training with and without the clamped input. With the clamped input $\Q$ is higher near $\alpha=2$. For $\nmax=10^4$ it follows $\Pls(P,N+1)$ for $N=20$ and lies slightly below it for $N=40$.
 
-\begin{itemize}
-  \item $\Pls(P,N+1)$, $\Pls(P,N)$: probability with and without the clamped input
-\end{itemize}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{clamp}
+  \caption{Experiment F: $\Q$ with (purple) and without (green) the clamped input, for $\nmax=10^4$ (filled) and $10^2$ (open), with $n_D=2000$. Lines show $\Pls(P,N+1)$ (purple) and $\Pls(P,N)$ (green).}
+  \label{fig:clamp}
+\end{figure}
