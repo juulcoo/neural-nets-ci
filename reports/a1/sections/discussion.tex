@@ -3,7 +3,4 @@
 \paragraph{Comparison with the theory.}
 The fraction of linearly separable data sets agrees with $\Pls$ (Figure~\ref{fig:cutoffs}), so the theory is confirmed. $\Q$, however, lies below $\Pls$ near $\alpha=2$ (Figure~\ref{fig:required}): at $\alpha=2$ about half of the data sets are linearly separable, but only 28\% ($N=20$) and 16\% ($N=40$) of the runs succeed within 100 epochs. The difference is caused by the epoch limit, not by missing solutions: as $\nmax$ grows, $\Q$ approaches the fraction of linearly separable data sets (Figure~\ref{fig:cutoffs}). $\Q$ is therefore only a lower bound on $\Pls$.
 
-\paragraph{Why some data sets need so many epochs.}
-All runs respect the bound, and the number of updates grows with $1/\kmax^2$. Near $\alpha=2$ many data sets are only barely separable, and $\kmax$ gets smaller as $N$ grows.
-
 \paragraph{Implications and limitations.}

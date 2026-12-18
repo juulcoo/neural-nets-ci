@@ -2,39 +2,33 @@
 
 \subsection{Theory}
 
-\paragraph{Storage as a set of linear inequalities.}
-TODO
-
-\begin{itemize}
-  \item $E^\mu=\w\cdot\x^\mu S^\mu$: local potentials
-  \item $E^\mu>0$ for all $\mu$: condition for a solution
-  \item $E^\mu\ge c$ for all $\mu$, $c>0$: equivalent condition
-  \item $\w\to\lambda\w$, $E^\mu\to\lambda E^\mu$, $\lambda>0$: rescaling of the weight vector
-\end{itemize}
+\paragraph{Perceptron storage problem.}
+The perceptron storage problem is the problem of linear separability framed as a question about the weights.
+Given a data set $\mathbb{D}=\{\x^\mu,S^\mu\}_{\mu=1}^P$ of inputs $\x^\mu\in\mathbb{R}^N$ with labels $S^\mu\in\{-1,+1\}$, we ask:
+does some $\w\in\mathbb{R}^N$ exist with $\mathrm{sign}(\w\cdot\x^\mu)=S^\mu$ for all $\mu$?
+If it does, the data set $\mathbb{D}$ is linearly separable (l.s.).
+Since $\mathrm{sign}(\w\cdot\x^\mu)=S^\mu\Leftrightarrow\mathrm{sign}(\w\cdot\x^\mu S^\mu)=1$, this is equivalent to positive local potentials,
+\begin{equation}
+  E^\mu=\w\cdot\x^\mu S^\mu>0\quad\text{for all }\mu.
+  \label{eq:potentials}
+\end{equation}
 
 \paragraph{Capacity of a hyperplane.}
-TODO
-
-\begin{itemize}
-  \item dichotomy: assignment of labels $S^\mu=\pm1$ to $P$ given inputs
-  \item $2^P$: number of possible dichotomies
-  \item $C(P,N)$: number of l.s.\ dichotomies
-  \item general position: all subsets of at most $N$ inputs linearly independent
-  \item $C(P+1,N)=C(P,N)+C(P,N-1)$, $C(1,N)=C(P,1)=2$: recursion \cite{cover,biehl}
-  \item $\Pls(P,N)$: probability that a data set with random labels is l.s.
-\end{itemize}
+For Gaussian inputs and random labels $S^\mu=\pm1$ with probability $1/2$, Cover's counting argument \cite{biehl,cover} gives the probability that $\mathbb{D}$ is l.s.,
 \begin{equation}
   \Pls(P,N)=\frac{C(P,N)}{2^P}=
   \begin{cases}
     1 & \text{for } P\le N,\\[2pt]
-    \displaystyle 2^{1-P}\sum_{i=0}^{N-1}\binom{P-1}{i} & \text{for } P>N.
+    \displaystyle 2^{1-P}\sum_{i=0}^{N-1}\binom{P-1}{i} & \text{for } P>N,
   \end{cases}
   \label{eq:pls}
 \end{equation}
+where $C(P,N)$ is the number of l.s.\ dichotomies.
+$\Pls=1/2$ at $\alpha=P/N=2$ for every $N$, and for $N\to\infty$ it becomes a step at the storage capacity $\alpha_c=2$.
 
 \paragraph{Rosenblatt algorithm.}
 
-The Rosenblatt algorithm \cite{rosenblatt} starts from $w=0$ and repeatedly goes through the examples in a fixed order. Whenever an example is not classified with a positive potential, it is added to the weights. 
+The Rosenblatt algorithm \cite{rosenblatt} starts from $\w(0)=0$ and presents the examples cyclically: at step $t=0,1,2,\dots$ it presents example $\mu(t)=(t \bmod P)+1$, and one pass through all $P$ examples is an epoch. Whenever an example is not classified with a positive potential, it is added to the weights.
 
 \begin{equation}
   \w(t+1)=
@@ -45,82 +39,36 @@ The Rosenblatt algorithm \cite{rosenblatt} starts from $w=0$ and repeatedly goes
   \label{eq:rosenblatt}
 \end{equation}
 
+If a solution exists, the algorithm is guaranteed to find one \cite{novikoff}. With a limited number of epochs $\nmax$, we expect to find fewer solutions than the theory predicts.
 
-If a solution exists, the algorithm is guaranteed to find one \cite{novikoff}. How long it takes depends on how much room the data leaves for a solution. This is measured by the maximal stability. With a limited number of epochs $\nmax$, we expect to find fewer solutions than the theory predicts.
 
-
-\paragraph{Number of non-zero learning steps.}
-
-A step in which $E^{\mu(t)}\le 0$ changes the weights; we call it an update (a non-zero
-learning step). Steps with $E^{\mu(t)}>0$ leave $\w$ unchanged. One epoch consists of $P$
-steps, one per example, but usually only some of them are updates. The embedding strength
-$x^\mu$ counts the updates caused by example $\mu$, and $M=\sum_\mu x^\mu$ is the total number
-of updates.
-
-\begin{itemize}
-  \item $\kappa^\mu=E^\mu/|\w|$: stability of example $\mu$
-  \item $\kappa(\w)=\min_\mu\kappa^\mu$: stability of the perceptron
-  \item $\wmax$: perceptron of maximal stability
-  \item $\kmax$: maximal stability
-\end{itemize}
-\begin{equation}
-  \kmax=\kappa(\wmax)=\max_{\w}\,\min_\mu\,\frac{\w\cdot\x^\mu S^\mu}{|\w|},
-\end{equation}
-\begin{itemize}
-  \item $\kmax>0$: condition for $\mathbb{D}$ to be l.s.\ (if and only if)
-  \item $\w^*=\wmax/|\wmax|$: normalised weight vector of maximal stability
-  \item $\w^*\cdot\x^\mu S^\mu\ge\kmax$ for all $\mu$: local potentials of $\w^*$
-  \item $M=\sum_\mu x^\mu$: total number of non-zero learning steps
-  \item $\Gamma N=\max_\mu|\x^\mu|^2$: largest squared norm of the inputs
-  \item $\kmax/N$: minimum increase of $\w^*\cdot\w$ per non-zero learning step
-  \item $\w^*\cdot\w\ge\kmax M/N$: lower bound on the overlap
-  \item $2E^\mu/N+|\x^\mu|^2/N^2\le\Gamma/N$: increase of $|\w|^2$ per non-zero learning step
-  \item $|\w|^2\le\Gamma M/N$: upper bound on the squared norm
-  \item $(\w^*\cdot\w)^2\le|\w|^2$: Cauchy--Schwarz inequality
-\end{itemize}
-\begin{equation}
-  M\le\frac{\Gamma N}{\kmax^2}.
-  \label{eq:bound}
-\end{equation}
-\paragraph{Effect of a finite $\nmax$.}
-By Eq.~\eqref{eq:bound}, data sets with a small $\kmax$ can need many updates. If we assume
-that the number of epochs to convergence scales as $n\approx A/\kmax^2$ for some constant $A$,
-a separable data set fails to converge within $\nmax$ epochs when $\kmax<\sqrt{A/\nmax}$.
-If the probability density of $\kmax$ is roughly constant near zero, the fraction of such
-data sets is proportional to $\sqrt{A/\nmax}$, so
-\begin{equation}
-  \Pls-\Q\;\propto\;\nmax^{-1/2}.
-  \label{eq:deficit}
-\end{equation}
-Near $\alpha=2$, where many data sets are only barely separable, we therefore expect $\Q$ to
-lie clearly below $\Pls$, and the gap to shrink only slowly as $\nmax$ grows.
-
-\subsection{Implementation}
-TODO: link to GitHub
+\subsection{Implementation}\label{sec:implementation}
+We use Python with NumPy \cite{numpy} and SciPy \cite{scipy}, our implementation is available at \url{https://github.com/juulcoo/neural-nets-ci}.
 
 \paragraph{Training.}
-TODO
-
-\begin{itemize}
-  \item $n_D$: number of independent data sets for each pair $(N,P)$
-  \item $\xi^\mu_j\sim\mathcal{N}(0,1)$: input components
-  \item $S^\mu=\pm1$ with probability $1/2$ each: random labels
-  \item $E^\nu>0$ for all $\nu$: convergence criterion
-\end{itemize}
+Training follows Eq.~\eqref{eq:rosenblatt} with two nested loops: the outer loop counts the epochs $n=1,\dots,\nmax$, and the inner loop presents $\mu=1,\dots,P$, so a run takes at most $\nmax P$ steps.
+After every epoch we check whether $E^\mu>0$ for all $\mu$.
+If so, training stops and the run is successful.
+Otherwise the run `fails' after $\nmax$ epochs.
 
 \paragraph{Exact test of linear separability.}
-TODO
-
+To find out exactly which data sets are l.s., we minimise $\frac12\w^2$ subject to $E^\mu\ge1$ for all $\mu$, which has a solution if and only if $\mathbb{D}$ is l.s.
+The least-distance programming method of Lawson and Hanson \cite{lawson} turns this into a single non-negative least-squares problem.
 \begin{itemize}
-  \item $\min_{\w}|\w|^2$ subject to $\w\cdot\x^\mu S^\mu\ge1$ for all $\mu$: optimisation problem for $\wmax$
-  \item $\kmax=1/|\wmax|$: maximal stability from its solution
-  \item $\sum_\mu u_\mu\x^\mu S^\mu=0$, $u_\mu\ge0$, not all zero: proof that no solution exists
-  \item $u_\mu$: coefficients
+  \item If the solution is a $\w$ with $E^\mu>0$ for all $\mu$, this proves that $\mathbb{D}$ is l.s. directly.
+  \item If it gives coefficients $u_\mu\ge0$, not all zero, with $\sum_\mu u_\mu\x^\mu S^\mu=0$, this proves that $\mathbb{D}$ is not l.s.:
+  for any $\w$, $\sum_\mu u_\mu E^\mu=\w\cdot\sum_\mu u_\mu\x^\mu S^\mu=0$, so not all $E^\mu$ can be positive.
 \end{itemize}
 
 \subsection{Experimental setup}
 
-All inputs have components 
+Each data set has $P=\alpha N$ inputs with independent components $\xi^\mu_j\sim\mathcal{N}(0,1)$ and independent labels $S^\mu=\pm1$ with probability $1/2$.
+For each $(N,\alpha)$ we generate $n_D$ independent data sets and train once on each.
+$\Q$ is the fraction of successful runs.
+Table~\ref{tab:experiments} lists our two experiments.
+We run the exact test on every data set of A and B, and compare the fraction of l.s.\ data sets with $\Pls$, which we evaluate as in Eq.~\eqref{eq:pls}.
+Note that the number of successful runs is binomially distributed.
+We can therefore use 95\% Wilson score intervals as `error bars'.
 
 \begin{table}[ht]
   \centering\small
@@ -135,7 +83,3 @@ All inputs have components
     \bottomrule
   \end{tabular}
 \end{table}
-
-\begin{itemize}
-  \item $\Q$: number of successful runs divided by $n_D$
-\end{itemize}
