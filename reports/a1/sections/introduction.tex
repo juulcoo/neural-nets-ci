@@ -1,0 +1,9 @@
+\section{Introduction}
+
+% Briefly introduce the topic and state the problem.
+
+% Rosenblatt Algorithm
+
+The perceptron is the simplest neural network. A single perceptron assigns a binary label to an input $\x\in\mathbb{R}^N$, using a weight vector $\w\in\mathbb{R}^N$. The perceptron reproduces a given labeling of its inputs only if the labeling is linearly separable. The Rosenblatt algorithm trains a perceptron by correcting the weights whenever misclassifications occur. The algorithm is guaranteed to find a solution if one exists.
+
+This report asks how many pairs of random input labels can a perceptron with $N$ weights store. The theory predicted that the probability $\Pls$ that $P = \alpha N$ randomly labeled points are linearly separable drops from 1 to 0 around $\alpha=2$. We experimentally test this prediction. We train perceptrons with the Rosenblatt algorithm on randomly generated data sets, and measure the fraction $\Q(\alpha)$ of successful runs and compare it with $\Pls$.

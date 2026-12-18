@@ -1,0 +1,38 @@
+\section{Results}
+
+\subsection{Required parameters (experiment A)}
+
+Figure~\ref{fig:required} and Table~\ref{tab:required} show $\Q$ for the required parameters. For $\alpha\le1.25$ almost all runs succeed, and for $\alpha\ge2.5$ almost none do. At $\alpha=2$, $\Q=0.28$ for $N=20$ and $0.16$ for $N=40$, while the exact test finds $0.50$ and $0.48$ of the data sets linearly separable.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{required}
+  \caption{Experiment A: fraction $\Q$ of successful runs (symbols) and theoretical probability $\Pls$ (lines) against $\alpha=P/N$, for $N=20$ and $40$, with $n_D=50$ and $\nmax=100$. Error bars are 95\% Wilson intervals; symbols are shifted slightly horizontally for readability.}
+  \label{fig:required}
+\end{figure}
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Experiment A: $\Q$, fraction of linearly separable data sets from the exact test, and $\Pls$.}
+  \label{tab:required}
+  \begin{tabular}{@{}c cccc cccc@{}}
+    \toprule
+    & \multicolumn{4}{c}{$N=20$} & \multicolumn{4}{c}{$N=40$} \\
+    \cmidrule(lr){2-5}\cmidrule(l){6-9}
+    $\alpha$ & $P$ & $\Q$ & separable & $\Pls$ & $P$ & $\Q$ & separable & $\Pls$ \\
+    \midrule
+    \tabrows{required}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{More data sets and epochs (experiment B)}
+
+Figure~\ref{fig:cutoffs} shows $\Q$ for $\nmax=10^2$, $10^3$ and $10^4$ with $n_D=2000$. $\Q$ increases with $\nmax$ at every $\alpha$ between 1.5 and 2.5. The fraction of linearly separable data sets from the exact test agrees with $\Pls$ within the error bars.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{cutoffs}
+  \caption{Experiment B: $\Q$ for three values of $\nmax$ (symbols), the fraction of linearly separable data sets from the exact test (orange bars), and $\Pls$ (line), for $N=20$ and $40$ with $n_D=2000$.}
+  \label{fig:cutoffs}
+\end{figure}
